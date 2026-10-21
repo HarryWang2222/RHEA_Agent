@@ -1,0 +1,29 @@
+# ---- 环境与密钥（泄露即事故） ----
+.venv/
+.env
+
+# ---- 数据资产（绝对不同步：原始数据 + 数据库） ----
+data/
+
+# ---- 运行产物与输出 ----
+output/
+runs/
+tmp/
+sandbox/
+cache/
+
+# ---- 构建/工具残留 ----
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.idea/
+.kimi-code/
+
+# ---- 数据文件兜底（防御性，防误入） ----
+*.db
+*.ang
+*.h5
+*.parquet
+*.spd
+*.zip

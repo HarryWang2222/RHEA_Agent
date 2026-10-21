@@ -1,0 +1,32 @@
+[project]
+name = "rhea-agent"
+version = "0.1.0"
+description = "LLM-agent-driven multimodal data processing pipeline for Refractory High-Entropy Alloys (RHEA)"
+requires-python = ">=3.10"
+dependencies = [
+    "duckdb",
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "scikit-learn",
+    "joblib",
+    "tqdm",
+    "h5py",
+    "exspy",
+    "scipy",
+    "pyarrow",
+    "langgraph",
+    "langgraph-checkpoint-sqlite",
+    "langchain",
+    "langchain-openai",
+    "pydantic",
+    "python-dotenv",
+    "pytest",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["rhea_agent"]

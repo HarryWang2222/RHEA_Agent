@@ -1,0 +1,21 @@
+{
+  "properties": {
+    "Hf": { "pauling_chi": 1.30, "fusion_enthalpy": 25.5, "density": 13.28, "melting_point": 2500, "valence_electron": 2, "atomic_radius": 156.4, "atomic_mass": 178.49, "cohesive_energy": 621.0, "first_ionization_energy": 676, "second_ionization_energy": 1440, "bulk_modulus": 108, "shear_modulus": 30 },
+    "Nb": { "pauling_chi": 1.60, "fusion_enthalpy": 26.8, "density": 8.58, "melting_point": 2740, "valence_electron": 1, "atomic_radius": 142.9, "atomic_mass": 92.91, "cohesive_energy": 730.0, "first_ionization_energy": 664, "second_ionization_energy": 1380, "bulk_modulus": 172, "shear_modulus": 38 },
+    "Ta": { "pauling_chi": 1.50, "fusion_enthalpy": 36.0, "density": 16.68, "melting_point": 3253, "valence_electron": 2, "atomic_radius": 143.0, "atomic_mass": 180.95, "cohesive_energy": 782.0, "first_ionization_energy": 761, "second_ionization_energy": 1500, "bulk_modulus": 195, "shear_modulus": 69 },
+    "Ti": { "pauling_chi": 1.54, "fusion_enthalpy": 18.7, "density": 4.50, "melting_point": 1940, "valence_electron": 2, "atomic_radius": 144.8, "atomic_mass": 47.87, "cohesive_energy": 468.0, "first_ionization_energy": 658, "second_ionization_energy": 1309.8, "bulk_modulus": 113, "shear_modulus": 44 },
+    "Zr": { "pauling_chi": 1.33, "fusion_enthalpy": 21.0, "density": 6.51, "melting_point": 2125, "valence_electron": 2, "atomic_radius": 160.0, "atomic_mass": 91.22, "cohesive_energy": 603.0, "first_ionization_energy": 660, "second_ionization_energy": 1270, "bulk_modulus": 94, "shear_modulus": 33 }
+  },
+  "binary_mix_enthalpy": {
+    "Hf-Nb": 3.86, "Hf-Ta": 3.0, "Hf-Ti": 0.15, "Hf-Zr": -0.2,
+    "Nb-Ta": 0.0, "Nb-Ti": 1.98, "Nb-Zr": 3.95,
+    "Ta-Ti": 1.0, "Ta-Zr": 3.0,
+    "Ti-Zr": -0.22
+  },
+  "atomic_weights": {
+    "HF": 178.49, "NB": 92.91, "TA": 180.95, "TI": 47.87, "ZR": 91.22
+  },
+  "column_to_symbol": {
+    "HF": "Hf", "NB": "Nb", "TA": "Ta", "TI": "Ti", "ZR": "Zr"
+  }
+}

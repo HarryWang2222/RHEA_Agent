@@ -1,0 +1,86 @@
+{
+  "comment": "RHEA_Kimi 项目主配置文件。active_sample 用于选择当前处理的样品。",
+  "active_sample": "UFH1",
+  "samples": {
+    "UFH1": {
+      "comment": "UFH1 样品专属的空间对齐与仪器参数。",
+      "eds": {
+        "comment": "EDS 面扫采集参数。当前生效路径：source=spd + spd_extraction_method=unmix_zaf（背底建模+重叠峰簇 NNLS 解混 + eZAF 定量修正，输出为逐像素物理 at.%）；csv 路径（data/EDS/UFH1/*.csv）仅作备用，不再作比较标准（ROI 计数≠真实原子比）。spd_zaf 标定绑定 Area 1 综合谱（活时间 655.4 s）+20 kV+本仪器，不可跨仪器/电压复用。source 选择 EDS 数据来源（csv=每元素一个 CSV；spd=用 exspy 读取 EDAX .spd 原始谱图）；matrix_shape 为 EDS 图像的像素尺寸（转置前）；field_width_mm 为扫描区域的物理宽度（毫米）；spd_file 为相对 data/ 的 .spd 文件路径；element_lines 将元素列名映射到 hyperspy 谱线名；spd_orientation 用于 .spd 路径的方向校正；spd_energy_calib 为缺谱元数据文件的能量轴标定（keV）；spd_extraction_method 为元素图提取方法（roi/roi_bg/unmix/unmix_zaf）；spd_resolution_mnka 为探测器能量分辨率（eV，显式提供时优先于 .spd 元数据——不一致时覆盖并打印提示；132.9 为报告记载值，覆盖元数据的 130.0）；x_axis_points 和 y_axis_points 是用于拟合相对坐标系的 X/Y 轴标志点（单位：微米 μm）。",
+        "source": "spd",
+        "spd_file": "EDS/UFH1_raw/UFH1.spd",
+        "element_lines": {"HF": "Hf_La", "NB": "Nb_La", "TA": "Ta_La", "TI": "Ti_Ka", "ZR": "Zr_La"},
+        "spd_orientation": {"transpose": false, "flip_x": false, "flip_y": false},
+        "spd_energy_calib": {"offset": 0.0, "scale": 0.005},
+        "spd_extraction_method": "unmix_zaf",
+        "spd_resolution_mnka": 132.9,
+        "spd_zaf": {
+          "live_time_s": 655.4,
+          "kratio": {"Zr": 0.0258, "Nb": 0.1950, "Ti": 0.0751, "Hf": 0.1672, "Ta": 0.3386},
+          "wt": {"Zr": 3.83, "Nb": 28.16, "Ti": 7.72, "Hf": 19.78, "Ta": 40.50},
+          "Z": {"Zr": 0.9150, "Nb": 0.9193, "Ti": 1.0455, "Hf": 0.8258, "Ta": 0.8263},
+          "A": {"Zr": 0.7361, "Nb": 0.7529, "Ti": 0.8923, "Hf": 1.0112, "Ta": 1.0110},
+          "F": {"Zr": 1.0009, "Nb": 1.0004, "Ti": 1.0430, "Hf": 1.0123, "Ta": 1.0007}
+        },
+        "matrix_shape": [1024, 800],
+        "field_width_mm": 0.28571429848671,
+        "x_axis_points": [[10, 20], [100, 20], [200, 20]],
+        "y_axis_points": [[3, 20], [3, 100], [3, 200]]
+      },
+      "nanoind_axis": {
+        "comment": "NanoInd 坐标轴方向标志。reverse_x 和 reverse_y 用于翻转 NanoInd 参考轴方向，以匹配真实物理方向或 EDS 方向。",
+        "reverse_x": true,
+        "reverse_y": true
+      },
+      "ebsd_alignment": {
+        "comment": "EBSD 空间对齐参数。x_axis_points 和 y_axis_points 为用于拟合相对坐标系的参考点（单位：微米 μm）；reverse_x 和 reverse_y 用于翻转坐标轴方向以匹配真实物理方向。",
+        "x_axis_points": [[13.6, 30], [13.6, 100], [14, 205]],
+        "y_axis_points": [[30, 4.5], [100, 4], [150, 3]],
+        "reverse_x": true,
+        "reverse_y": false
+      },
+      "ebsd_features": {
+        "comment": "EBSD 结构特征提取参数。BCC 属于 cubic 晶系，使用 cubic 对称性（24 个 proper rotations）。",
+        "enabled_extractors": ["orientation"],
+        "k_neighbors": 1,
+        "max_distance_um": null,
+        "symmetry": "cubic",
+        "euler_in_degrees": true
+      }
+    },
+    "test": {
+      "comment": "test 样品专属的空间对齐与仪器参数。",
+      "eds": {
+        "comment": "EDS 面扫采集参数。matrix_shape 为 EDS 图像的像素尺寸；field_width_mm 为扫描区域的物理宽度（毫米）；x_axis_points 和 y_axis_points 是用于拟合相对坐标系的 X/Y 轴标志点（单位：微米 μm）。",
+        "source": "csv",
+        "spd_file": "EDS/test_raw/test.spd",
+        "element_lines": {"HF": "Hf_La", "NB": "Nb_La", "TA": "Ta_La", "TI": "Ti_Ka", "ZR": "Zr_La"},
+        "spd_orientation": {"transpose": false, "flip_x": false, "flip_y": false},
+        "spd_extraction_method": "roi",
+        "spd_resolution_mnka": 130.0,
+        "matrix_shape": [1024, 800],
+        "field_width_mm": 0.307692319154739,
+        "x_axis_points": [[10, 20], [100, 20], [200, 20]],
+        "y_axis_points": [[3, 20], [3, 100], [3, 200]]
+      },
+      "nanoind_axis": {
+        "comment": "NanoInd 坐标轴方向标志。reverse_x 和 reverse_y 用于翻转 NanoInd 参考轴方向，以匹配真实物理方向或 EDS 方向。",
+        "reverse_x": true,
+        "reverse_y": true
+      },
+      "ebsd_alignment": {
+        "comment": "EBSD 空间对齐参数。x_axis_points 和 y_axis_points 为用于拟合相对坐标系的参考点（单位：微米 μm）；reverse_x 和 reverse_y 用于翻转坐标轴方向以匹配真实物理方向。",
+        "x_axis_points": [],
+        "y_axis_points": [],
+        "reverse_x": false,
+        "reverse_y": false
+      }
+    }
+  },
+  "elements_file": "elements.json",
+  "pipeline": {
+    "comment": "数据处理与机器学习流水线的公共参数。",
+    "detection_delta": 0.3,
+    "standard_comp": [15, 40, 25, 15, 5],
+    "max_allowed_deviation": 25.0
+  }
+}
